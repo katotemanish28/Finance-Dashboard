@@ -1,0 +1,113 @@
+/* ============================================================
+   LIGHT MODE — applied when .dark is NOT on <html>
+   We override every hardcoded bg-dark-* / text-white* class
+   that the app uses, since they don't auto-respond to theme.
+   ============================================================ */
+
+/* ── Body ── */
+:root:not(.dark) body {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* ── Background fills ── */
+:root:not(.dark) .bg-dark-900 { background-color: #f1f5f9 !important; }
+:root:not(.dark) .bg-dark-800 { background-color: #ffffff !important; }
+:root:not(.dark) .bg-dark-700 { background-color: #ffffff !important; }
+:root:not(.dark) .bg-dark-600 { background-color: #f1f5f9 !important; }
+:root:not(.dark) .bg-dark-500 { background-color: #e2e8f0 !important; }
+
+/* Opacity variants Tailwind generates (bg-dark-800/70, bg-dark-700/80, etc.) */
+:root:not(.dark) [class*="bg-dark-800"] { background-color: rgba(255,255,255,0.95) !important; }
+:root:not(.dark) [class*="bg-dark-700"] { background-color: rgba(255,255,255,0.9) !important; }
+:root:not(.dark) [class*="bg-dark-600"] { background-color: #f1f5f9 !important; }
+:root:not(.dark) [class*="bg-dark-500"] { background-color: #e2e8f0 !important; }
+
+/* ── Text colors ── */
+:root:not(.dark) .text-white  { color: #0f172a !important; }
+
+/* opacity variants: text-white/80 → text-white\/80 in CSS */
+:root:not(.dark) [class*="text-white\/"] { color: inherit !important; }
+
+/* Explicitly target each opacity level used in the app */
+:root:not(.dark) .text-white\/80 { color: #1e293b !important; }
+:root:not(.dark) .text-white\/70 { color: #334155 !important; }
+:root:not(.dark) .text-white\/60 { color: #475569 !important; }
+:root:not(.dark) .text-white\/50 { color: #64748b !important; }
+:root:not(.dark) .text-white\/40 { color: #94a3b8 !important; }
+:root:not(.dark) .text-white\/35 { color: #94a3b8 !important; }
+:root:not(.dark) .text-white\/30 { color: #a8b6c8 !important; }
+:root:not(.dark) .text-white\/20 { color: #cbd5e1 !important; }
+
+/* ── Borders ── */
+:root:not(.dark) [class*="border-white\/5"]  { border-color: rgba(0,0,0,0.08) !important; }
+:root:not(.dark) [class*="border-white\/10"] { border-color: rgba(0,0,0,0.12) !important; }
+
+/* ── Glass cards ── */
+:root:not(.dark) .glass-card,
+:root:not(.dark) .glass-card-hover,
+:root:not(.dark) .stat-card {
+  background-color: rgba(255,255,255,0.92) !important;
+  border-color: rgba(0,0,0,0.08) !important;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.08) !important;
+}
+
+/* ── Input / select ── */
+:root:not(.dark) .input-field,
+:root:not(.dark) .select-field {
+  background-color: #ffffff !important;
+  border-color: rgba(0,0,0,0.15) !important;
+  color: #0f172a !important;
+}
+:root:not(.dark) .input-field::placeholder { color: #94a3b8 !important; }
+:root:not(.dark) .select-field option      { background-color: #ffffff; color: #0f172a; }
+
+/* ── Buttons ── */
+:root:not(.dark) .btn-secondary {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: rgba(0,0,0,0.12) !important;
+}
+:root:not(.dark) .btn-secondary:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* ── Hover backgrounds ── */
+:root:not(.dark) .hover\:bg-dark-600:hover { background-color: #f1f5f9 !important; }
+:root:not(.dark) .hover\:bg-dark-500:hover { background-color: #e2e8f0 !important; }
+
+/* ── Table rows ── */
+:root:not(.dark) .table-row:hover {
+  background-color: rgba(0,0,0,0.025) !important;
+}
+
+/* ── Modal backdrop ── */
+:root:not(.dark) .bg-dark-700 .input-field,
+:root:not(.dark) .bg-dark-700 .select-field {
+  background-color: #f8fafc !important;
+  border-color: rgba(0,0,0,0.15) !important;
+  color: #0f172a !important;
+}
+
+/* Modal background */
+:root:not(.dark) .shadow-modal {
+  box-shadow: 0 25px 80px rgba(0,0,0,0.15) !important;
+}
+
+/* ── Scrollbar ── */
+:root:not(.dark) ::-webkit-scrollbar-track  { background-color: #f1f5f9 !important; }
+:root:not(.dark) ::-webkit-scrollbar-thumb  { background-color: #cbd5e1 !important; }
+
+/* ── Nav items ── */
+:root:not(.dark) .nav-item-inactive { color: #64748b !important; }
+:root:not(.dark) .nav-item-inactive:hover {
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
+}
+
+/* Fix chart / recharts text in light mode */
+:root:not(.dark) .recharts-cartesian-axis-tick text { fill: #94a3b8 !important; }
+:root:not(.dark) .recharts-polar-angle-axis-tick text { fill: #94a3b8 !important; }
+:root:not(.dark) .recharts-polar-grid-concentric path,
+:root:not(.dark) .recharts-polar-grid-angle line { stroke: rgba(0,0,0,0.08) !important; }
